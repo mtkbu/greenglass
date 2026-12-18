@@ -528,3 +528,30 @@ InputDecoration ggInput(String label, {String? hint, String? suffix}) => InputDe
       enabledBorder: UnderlineInputBorder(borderSide: BorderSide(color: GG.a(GG.neon, 0.4))),
       focusedBorder: const UnderlineInputBorder(borderSide: BorderSide(color: GG.neon, width: 1.6)),
     );
+
+class _SparklePainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rnd = math.Random(11);
+    final colors = [GG.lime, GG.aqua, GG.yellowGreen, GG.mint, GG.emerald];
+    for (var i = 0; i < 22; i++) {
+      final c = colors[i % colors.length];
+      final o = Offset(rnd.nextDouble() * size.width, rnd.nextDouble() * size.height);
+      final r = 2.5 + rnd.nextDouble() * 4;
+      if (i % 3 == 0) {
+        canvas.drawCircle(o, r + 3, Paint()..style = PaintingStyle.stroke..strokeWidth = 1.4..color = GG.a(c, 0.45));
+      } else {
+        final p = Path()
+          ..moveTo(o.dx, o.dy - r * 1.8)
+          ..quadraticBezierTo(o.dx, o.dy, o.dx + r * 1.8, o.dy)
+          ..quadraticBezierTo(o.dx, o.dy, o.dx, o.dy + r * 1.8)
+          ..quadraticBezierTo(o.dx, o.dy, o.dx - r * 1.8, o.dy)
+          ..quadraticBezierTo(o.dx, o.dy, o.dx, o.dy - r * 1.8);
+        canvas.drawPath(p, Paint()..color = GG.a(c, 0.55));
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
