@@ -1,0 +1,33 @@
+name: sante_connectee
+description: GreenGlass - suivi de signes vitaux par Bluetooth (prototype pedagogique, non medical)
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_blue_plus: ^1.32.12   # Bluetooth Low Energy
+  supabase_flutter: ^2.5.0      # comptes + sauvegarde cloud (optionnel)
+  fl_chart: ^0.68.0             # graphiques
+  shared_preferences: ^2.3.2    # reglages
+  path_provider: ^2.1.5         # fichier d'historique local
+  share_plus: ^10.1.4           # export CSV
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/models/
+  fonts:
+    - family: Fredoka
+      fonts:
+        - asset: assets/fonts/Fredoka.ttf
+    - family: Nunito
+      fonts:
+        - asset: assets/fonts/Nunito.ttf

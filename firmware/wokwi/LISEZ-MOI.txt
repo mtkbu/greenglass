@@ -1,0 +1,15 @@
+SIMULATION DANS WOKWI (gratuit, dans le navigateur) — wokwi.com
+================================================================
+1. Allez sur https://wokwi.com, créez un compte gratuit, puis "New Project" -> "ESP32-C3" -> "Arduino".
+2. Remplacez le contenu de sketch.ino par celui du fichier sketch.ino de ce dossier.
+3. Ouvrez diagram.json (onglet) et collez le contenu du fichier diagram.json de ce dossier.
+   Si Wokwi signale un nom de broche inconnu (ex. GND.1), cliquez sur la broche de la carte et
+   recâblez à la main : potentiomètre SIG -> GPIO4, 3V3, GND ; GPIO5 -> résistance 220 ohms -> LED -> GND.
+4. Ouvrez libraries.txt et vérifiez qu'il contient : ArduinoJson
+5. Cliquez sur "Start the simulation" (bouton vert).
+   - Le moniteur série affiche une ligne JSON par seconde (format identique à celui envoyé en Bluetooth).
+   - Tournez le potentiomètre : la clé "temp" varie de 30 à 40 °C (simule le LM35) et les alertes changent.
+   - La LED verte pulse au rythme de "hr".
+
+LIMITES : Wokwi ne simule pas le Bluetooth ni le MAX30102. Fréquence cardiaque et SpO2 viennent du
+mode démo. Pour tester la liaison avec l'appli, voir CONTRAT_BLE.md (nRF Connect) ou le mode démo de l'appli.
