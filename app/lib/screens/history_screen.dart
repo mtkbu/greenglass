@@ -109,12 +109,13 @@ class _HistoryScreenState extends State<HistoryScreen> {
     );
   }
 
-  Widget _statCard(String label, IconData icon, Color color, String unit, List<num> xs, int dec) {
-    String f(num v) => v.toStringAsFixed(dec);
+  Widget _statCard(String label, IconData icon, Color color, String unit, List<double> xs, int dec) {
+    // List<double> (et non List<num>) : reduce sur une List<int> typée List<num> plantait à l'exécution.
+    String f(double v) => v.toStringAsFixed(dec);
     final has = xs.isNotEmpty;
-    final mn = has ? xs.reduce((a, b) => a < b ? a : b) : 0;
-    final mx = has ? xs.reduce((a, b) => a > b ? a : b) : 0;
-    final avg = has ? xs.reduce((a, b) => a + b) / xs.length : 0;
+    final mn = has ? xs.reduce((a, b) => a < b ? a : b) : 0.0;
+    final mx = has ? xs.reduce((a, b) => a > b ? a : b) : 0.0;
+    final avg = has ? xs.reduce((a, b) => a + b) / xs.length : 0.0;
     return GlassCard(
       accent: color,
       cut: 22,
@@ -138,8 +139,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
   }
 
   Widget _stats(List<Sample> d) {
-    final hr = d.map((s) => s.hr).whereType<int>().toList();
-    final sp = d.map((s) => s.spo2).whereType<int>().toList();
+    final hr = d.map((s) => s.hr).whereType<int>().map((e) => e.toDouble()).toList();
+    final sp = d.map((s) => s.spo2).whereType<int>().map((e) => e.toDouble()).toList();
     final tp = d.map((s) => s.temp).whereType<double>().toList();
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
